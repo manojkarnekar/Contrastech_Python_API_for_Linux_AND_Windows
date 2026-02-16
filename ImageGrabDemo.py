@@ -2,8 +2,6 @@ import cv2
 import camsApi
 import numpy as np
 
-#
-
 # want to create a function that sets the image width and then sets the offset according to what is left not being used
 # I dont think you can just set any image width - I believe it needs to be divisible by 4??
 # check this...
@@ -11,12 +9,12 @@ import numpy as np
 # TODO: With the latest additions, all you need to do is set the image and height.  Channels is now 3 by default and
 #  you dont need to even set it. Ideally, you should select PAL or NTSC supported resolutions
 #  others work, but its a bit hit and miss - your frame width and heights should be divisible by 4
-img_width = 640
-img_height = 480
+img_width = 4000
+img_height = 3000
 channels = 3
 # this is here to show that you probably should set the framerate of the camera and the framerate
 # of the cv2 window the same.  I had problems here and this appeared to resolve them
-target_framerate = 50
+target_framerate = 30
 framerate_cv2_window = int(1000/target_framerate)
 camera = camsApi.Camera(debug=True)
 # TODO: Once you create your camera instance as above, then you can set your resolution as per below
@@ -32,16 +30,17 @@ camera.property("DeviceTemperatureSelector", "Sensor")
 # camera.property("OffsetX", offset_x)
 # camera.property("OffsetY", offset_y)
 # camera.property("Width", img_width)
-# camera.property("Height", img_height)
+# camera.property("Height", img_height
 camera.property("TriggerSource", "Software")
 camera.property("TriggerSelector", "FrameStart")
 camera.property("AcquisitionMode", "Continuous")
 # activates the camera - light should start flashing on the back
 camera.property("TriggerMode", "On")
 camera.activate()
-camera.property("ExposureAuto", "Off")
-camera.property("ExposureTime", 15000)
+camera.property("ExposureAuto", "on")
+camera.property("ExposureTime", 27360)  #65360
 camera.property("Brightness", 50)
+camera.property("Gamma", 0.34)
 print("done!")
 brand_name = camera.property("DeviceVendorName")
 model_name = camera.property("DeviceModelName")

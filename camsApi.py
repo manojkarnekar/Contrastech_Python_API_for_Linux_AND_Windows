@@ -11,7 +11,6 @@ import cv2
 
 g_cameraStatusUserInfo = b"statusInfo"
 
-
 class Camera(object):
     def __init__(self, debug=False):
         self.debug = debug
@@ -364,6 +363,18 @@ class Camera(object):
             sys.exit(-99)
         if camera_count > 1:
             self.dprint('Multiple cameras - Ive not encountered this in my setup')
+
+        mars_camera_index = 0  # Default to first camera
+        for index in range(0, camera_count):
+            camera = camera_list[index]
+            vendor_name = camera.getVendorName(camera)
+            
+            # Check if this is the ContrasTech camera
+            if b'ContrasTech' in vendor_name:
+                mars_camera_index = index
+                self.dprint(f"Found ContrasTech camera at index {index}")
+                break
+
         for index in range(0, camera_count):  # camera details
             self.dprint('Getting camera details\n')
             camera = camera_list[index]
@@ -384,7 +395,7 @@ class Camera(object):
             if n_ret != 0:
                 self.dprint("Unable to connect to the camera - is it in use by another program?")
                 self.dprint("PROGRAM WILL EXIT")
-                sys.exit(-1)
+                # sys.exit(-1)
             else:
                 with zipfile.ZipFile(zippedfilename, 'r') as zip_ref:
                     filecount = zip_ref.namelist()
@@ -401,7 +412,7 @@ class Camera(object):
                 # camera.disConnect(camera) Todo: if multiple cameras detected, this now works - it is basic but is
                 #  working if you have more than one camera, you can select the one you want now by changing the
                 #  index of the camera list below
-                self.campointer = camera_list[0]  # this is the actual camera - select the one you want from the list.
+                self.campointer = camera_list[mars_camera_index]  # this is the actual camera - select the one you want from the list.
                 self.get_usb_info()
 
                 n_ret = self.open_camera()  # opens the camera
